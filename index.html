@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cometline</title>
     <meta
@@ -15,7 +16,7 @@
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f4efe5" />
-    <link rel="icon" type="image/png" href="./static/app_icon.png" />
+    <link rel="icon" type="image/png" href="./static/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,25 +27,25 @@
     <link
       rel="preload"
       as="image"
-      href="./static/visual-nebula.jpg"
+      href="./static/visual-nebula.webp"
       media="(min-width: 1081px)"
     />
     <link
       rel="preload"
       as="image"
-      href="./static/visual-nebula-portrait.jpg"
+      href="./static/visual-nebula-portrait.webp"
       media="(max-width: 1080px)"
     />
   </head>
   <body>
-    <div class="hero-atmosphere" aria-hidden="true">
+    <div class="hero-atmosphere" data-atmosphere aria-hidden="true">
       <picture>
         <source
           media="(max-width: 1080px)"
-          srcset="./static/visual-nebula-portrait.jpg"
+          srcset="./static/visual-nebula-portrait.webp"
         />
         <img
-          src="./static/visual-nebula.jpg"
+          src="./static/visual-nebula.webp"
           alt=""
           width="1280"
           height="720"
@@ -56,7 +57,7 @@
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="#top" aria-label="Cometline home">
-          <img class="brand-icon" src="./static/app_icon.png" alt="" />
+          <img class="brand-icon" src="./static/app_icon.webp" alt="" />
           <span class="brand-wordmark">Cometline</span>
         </a>
 
@@ -140,7 +141,7 @@
 
           <div class="persona-grid">
             <article class="persona-card persona-card-main">
-              <img src="./static/persona_minako.png" alt="Minako, the default Cometline persona" />
+              <img src="./static/persona_minako.webp" alt="Minako, the default Cometline persona" />
               <div>
                 <p class="persona-label">Minako</p>
                 <h3>Warm, and quietly present</h3>
@@ -152,7 +153,7 @@
             </article>
 
             <article class="persona-card persona-card-alt">
-              <img src="./static/persona_souma.png" alt="Souma, an alternative Cometline persona" />
+              <img src="./static/persona_souma.webp" alt="Souma, an alternative Cometline persona" />
               <div>
                 <p class="persona-label">Souma</p>
                 <h3>Warm, with a drier humor</h3>
@@ -188,7 +189,7 @@
                   tools, and long-running technical conversations.
                 </p>
               </div>
-              <img src="./static/elegant-composer.png" alt="Cometline elegant composer interface" />
+              <img src="./static/elegant-composer.webp" alt="Cometline elegant composer interface" />
             </article>
 
             <article class="showcase-card showcase-card-side">
@@ -200,7 +201,7 @@
                   try another model, or split implementation paths.
                 </p>
               </div>
-              <img src="./static/fork-session.png" alt="Cometline fork session interface" />
+              <img src="./static/fork-session.webp" alt="Cometline fork session interface" />
             </article>
 
             <article class="showcase-card showcase-card-large-b">
@@ -212,7 +213,7 @@
                   another app, with the same sessions across workspaces.
                 </p>
               </div>
-              <img src="./static/mini-window.png" alt="Cometline mini window floating over the desktop" />
+              <img src="./static/mini-window.webp" alt="Cometline mini window floating over the desktop" />
             </article>
 
             <article class="showcase-card showcase-card-side-b">
@@ -226,7 +227,7 @@
               </div>
               <img
                 class="compact-image"
-                src="./static/group-by-workspace.png"
+                src="./static/group-by-workspace.webp"
                 alt="Cometline sidebar grouped by workspace"
               />
             </article>
@@ -234,14 +235,14 @@
         </section>
 
         <section class="section capabilities-section has-visual" id="capabilities" aria-labelledby="capabilities-heading">
-          <div class="section-visual" aria-hidden="true">
+          <div class="section-visual" data-atmosphere aria-hidden="true">
             <picture>
               <source
                 media="(max-width: 1080px)"
-                srcset="./static/visual-constellation-portrait.jpg"
+                srcset="./static/visual-constellation-portrait.webp"
               />
               <img
-                src="./static/visual-constellation.jpg"
+                src="./static/visual-constellation.webp"
                 alt=""
                 width="1280"
                 height="720"
@@ -385,14 +386,14 @@
         </section>
 
         <div class="closing-band has-visual">
-          <div class="section-visual" aria-hidden="true">
+          <div class="section-visual" data-atmosphere aria-hidden="true">
             <picture>
               <source
                 media="(max-width: 1080px)"
-                srcset="./static/visual-comet-portrait.jpg"
+                srcset="./static/visual-comet-portrait.webp"
               />
               <img
-                src="./static/visual-comet.jpg"
+                src="./static/visual-comet.webp"
                 alt=""
                 width="1280"
                 height="720"
@@ -433,7 +434,7 @@
       <footer class="site-footer">
         <div>
           <div class="footer-brand">
-            <img class="brand-icon" src="./static/app_icon.png" alt="" />
+            <img class="brand-icon" src="./static/app_icon.webp" alt="" />
             <span class="brand-wordmark">Cometline</span>
           </div>
           <p>Elegant desktop AI for focused software work.</p>
@@ -446,5 +447,14 @@
         </div>
       </footer>
     </div>
+    <script>
+      document.querySelectorAll("[data-atmosphere]").forEach((frame) => {
+        const img = frame.querySelector("img");
+        if (!img) return;
+        const mark = () => frame.classList.add("is-ready");
+        if (img.complete && img.naturalWidth) mark();
+        else img.addEventListener("load", mark, { once: true });
+      });
+    </script>
   </body>
 </html>

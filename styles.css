@@ -42,6 +42,7 @@ body {
 .section-visual {
   pointer-events: none;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .hero-atmosphere {
@@ -176,6 +177,83 @@ body {
       rgba(246, 244, 239, 0.48) 78%,
       var(--bg) 100%
     );
+}
+
+/* Blurred stand-in paints with the stylesheet. The full image fades in over it. */
+.hero-atmosphere::before,
+.section-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}
+
+.hero-atmosphere picture,
+.section-visual picture {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-atmosphere::after,
+.section-visual::after {
+  z-index: 2;
+}
+
+.hero-atmosphere img,
+.section-visual img {
+  transition: opacity 700ms ease;
+}
+
+.hero-atmosphere::before {
+  background-image: url("data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBgCdASpAACQAPwFwrk8rJqQiMB1YAWAgCUAZBGp7LVolSAO5MDHVCgomGb3CEBZ4EGfSMF/Jz30DonRAAP64qyKIqlyfkdv1QIA9cXLK3aUq4sMUKscXFH66tAPBCAAuk9mF1elgR3ocvfsm4s8XyOidXhYlkDE/Dr/FTkQjblVBX42h/7eT4aQxZFqllF09nMNFYWP0AAAA");
+  background-position: 58% 38%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.capabilities-section .section-visual::before {
+  background-image: url("data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBgCdASpAACQAPvFiok6ppaKiMqsxMB4JZADJBGxRPCub6Nf+YbL6q6doOnf2lGcz+5L9DoGkYpNeoX3W8feYAP57p+LAJbv3/UTfhqS1L8O4ouvnvTI1/hzlbL+0ndjfKJX4R2uAObvP+g5BrCeru1Cw2evP7VbkWPTMwAf79XlFJWSHufRDZPeIbgthLUjvUo9R9F8yTvBPS2sw6B32BIbrw5kQ/x0AAA==");
+  background-position: 70% 28%;
+}
+
+.closing-band .section-visual::before {
+  background-image: url("data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBwCdASpAACQAPvFipE6ppaMiMqsxMB4JQBdgBqrVDJCEyLNgX05v8lnDn/+ExDB2Dp2ciy1CzBiAmib+SmA/QAD+3pCn5nWvP3IwA8GgWQI6XUojcXdDX7uCbao9VHGNYi0Yv/66NBhCiXnGDdjco1Oc8GdAlZXWbC4C2OGYUVPAQItbefEDoRV41TYCJeb58YemZ8d5HPcwgAA=");
+  background-position: 78% 46%;
+}
+
+.section-visual::before {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.js .hero-atmosphere:not(.is-ready)::before {
+  opacity: 0.56;
+}
+
+.js .section-visual:not(.is-ready)::before {
+  opacity: 1;
+}
+
+.js .hero-atmosphere:not(.is-ready) img,
+.js .section-visual:not(.is-ready) img {
+  opacity: 0;
 }
 
 a {
@@ -788,6 +866,15 @@ h3 {
     opacity: 0.34;
   }
 
+  .hero-atmosphere::before {
+    background-image: url("data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBwCdASpAAHIAPxmEt1Q6KTEkKhzJ00AjCWUAzJQW72MjetInvwiR6Enqm7IRG1mfd5+JIT1HtuG5T5/C9JvaeIOAAP7mJS/I7CG7Dl4xYeHx1XxYA6WnJcp4vPlelVzr4qx450v1ijEMD4N+9wt51+2BP7PeRH/0os2SXdzLTO+itvZH2GnUR3vDV+aX7ptA63J4D5LrOzSsA5xsFeYvQmYLpLqtwuHmpMjdBDl9k2p5Qub3hL/SqcRUqG0W+OISAAAA");
+    background-position: 50% 28%;
+  }
+
+  .js .hero-atmosphere:not(.is-ready)::before {
+    opacity: 0.34;
+  }
+
   .hero-atmosphere::after {
     background:
       linear-gradient(
@@ -826,6 +913,19 @@ h3 {
   .capabilities-section .section-visual img,
   .closing-band .section-visual img {
     object-position: center 42%;
+  }
+
+  .capabilities-section .section-visual::before,
+  .closing-band .section-visual::before {
+    background-position: center 42%;
+  }
+
+  .capabilities-section .section-visual::before {
+    background-image: url("data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQCACdASpAAHIAPxl2slQsrSokKxoraaAjCWUAzUgUBL6RgVJJ6aIGdPu9HXQtBtYezd9cs+/YbYNCskjLkCZufGuRtbdXrEMgTVwAAAD+6PPD8XdiOMnh9cXNkOUo7uY8+Fxie3TPqDFskq/iCuC8AisS729rEw4zEtiSE1OwVgJ0xTzXQYjEPhzWe50BTX1p0unhnjUiPQsVvb8UWIpYt3nzvHVTg0i51CHpW9YsTkTHA/lBkpliiqK3PVS22mNdt2gAAAA=");
+  }
+
+  .closing-band .section-visual::before {
+    background-image: url("data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACQBwCdASpAAHIAPxmCuVasqCwpJh1Z2ZAjCWUAz9wOQALs9f5YKj31LGJIor3962iTUpRnCzoMIjyVwNtGbpU7EUzfXEAA/upl/8XdiOMnh+DZIpr0chNMjUxFVrlynXkgE4ACiy3wtuiXTeDwvgPfjc9+Os/Crrxc1GuWjadsNvt2PPv7xNzrIL2aLjE1r5zqPZrWyYMeqHcHfjdIq7Ow8SpAXi8orQAL/V4lfUysccaXct8BPwaIAAA");
   }
 
   .capabilities-section .section-visual::after {
@@ -1018,6 +1118,14 @@ h3 {
     opacity: 0.28;
   }
 
+  .hero-atmosphere::before {
+    background-position: 50% 22%;
+  }
+
+  .js .hero-atmosphere:not(.is-ready)::before {
+    opacity: 0.28;
+  }
+
   .hero-atmosphere::after {
     background:
       linear-gradient(
@@ -1053,8 +1161,16 @@ h3 {
     object-position: center 46%;
   }
 
+  .capabilities-section .section-visual::before {
+    background-position: center 46%;
+  }
+
   .closing-band .section-visual img {
     object-position: 62% 48%;
+  }
+
+  .closing-band .section-visual::before {
+    background-position: 62% 48%;
   }
 }
 
