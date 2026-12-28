@@ -493,79 +493,10 @@ h3 {
 
 .hero-stage {
   position: relative;
-  width: min(100%, 600px);
-  aspect-ratio: 5 / 4;
-  justify-self: center;
-  isolation: isolate;
+  padding: 20px 0 40px;
 }
 
-.orbits,
-.companion {
-  position: absolute;
-}
-
-.orbits {
-  inset: 0;
-  width: 100%;
-}
-
-.companion {
-  filter: drop-shadow(0 14px 12px rgb(19 48 99 / 18%));
-}
-
-.orb {
-  width: 48%;
-  left: 26%;
-  top: 20%;
-}
-
-.minako {
-  width: 24%;
-  left: 1%;
-  top: 59%;
-  rotate: -12deg;
-}
-
-.souma {
-  width: 23%;
-  right: 1%;
-  top: 8%;
-  rotate: 12deg;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .companion {
-    animation: drift 5s ease-in-out infinite;
-  }
-
-  .minako {
-    animation-delay: -1.5s;
-  }
-
-  .souma {
-    animation-delay: -3s;
-  }
-
-  .orbits use {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: twinkle 3s ease-in-out infinite alternate;
-  }
-
-  .orbits use:nth-child(even) {
-    animation-delay: -2s;
-  }
-
-  @keyframes drift {
-    50% { transform: translateY(-5%) rotate(4deg); }
-  }
-
-  @keyframes twinkle {
-    from { transform: scale(0.7); opacity: 0.6; }
-    to { transform: scale(1.1); opacity: 1; }
-  }
-}
-
+.video-shell,
 .persona-card,
 .showcase-card,
 .capability-card,
@@ -578,20 +509,63 @@ h3 {
   box-shadow: var(--shadow-soft);
 }
 
+.video-shell {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-strong);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 249, 255, 0.8);
+}
+
+.window-label {
+  color: #516070;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.traffic-lights {
+  display: inline-flex;
+  gap: 7px;
+}
+
+.traffic-lights span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.traffic-lights span:first-child {
+  background: #ff6b6b;
+}
+
+.traffic-lights span:nth-child(2) {
+  background: #f5c35d;
+}
+
+.traffic-lights span:nth-child(3) {
+  background: #70d39d;
+}
+
+.intro-video {
+  width: 100%;
+  aspect-ratio: 3172 / 2160;
+  background: #eef1f5;
+}
+
 .trust-band {
   width: min(100%, 860px);
   margin-inline: auto;
   padding: 32px 36px;
   border-radius: var(--radius-lg);
   background: var(--surface);
-}
-
-.intro-video {
-  width: 100%;
-  height: auto;
-  margin-top: 24px;
-  border-radius: var(--radius-md);
-  background: var(--bg);
 }
 
 .trust-band p {
@@ -1017,8 +991,7 @@ h3 {
   }
 
   .hero-stage {
-    grid-row: 1;
-    width: min(82%, 360px);
+    padding-bottom: 0;
   }
 
   .hero {

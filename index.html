@@ -99,29 +99,27 @@
             </div>
           </div>
 
-          <div class="hero-stage" aria-hidden="true">
-            <svg class="orbits" viewBox="0 0 600 480" fill="none">
-              <defs>
-                <path id="spark" d="M0 -21 Q2 -2 17 0 Q2 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21" />
-              </defs>
-              <g stroke="#255498" stroke-width="1.6" transform="rotate(-24 300 240)">
-                <ellipse cx="300" cy="240" rx="305" ry="116" />
-                <ellipse cx="300" cy="240" rx="282" ry="90" stroke-dasharray="2 9" />
-                <circle cx="300" cy="124" r="7" fill="#fff9eb" />
-                <circle cx="380" cy="352" r="10" fill="#ff895b" />
-              </g>
-              <g fill="#204981">
-                <use href="#spark" x="114" y="89" />
-                <use href="#spark" x="490" y="351" />
-              </g>
-              <g fill="#fffaf0">
-                <use href="#spark" x="174" y="184" />
-                <use href="#spark" x="427" y="282" />
-              </g>
-            </svg>
-            <img class="companion orb" src="./static/orb-face.png" alt="" />
-            <img class="companion minako" src="./static/minako-face.png" alt="" />
-            <img class="companion souma" src="./static/souma-face.png" alt="" />
+          <div class="hero-stage">
+            <div class="video-shell">
+              <div class="window-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="window-label">Intro</span>
+              </div>
+              <video
+                class="intro-video"
+                src="./static/intro.mp4"
+                aria-label="Cometline desktop app introduction"
+                controls
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
           </div>
         </section>
 
@@ -130,20 +128,6 @@
             Your chats and memories live on your Mac. Choose a local model or connect a cloud
             provider, and watch Orb think, use tools, and write back.
           </p>
-          <video
-            class="intro-video"
-            aria-label="Cometline desktop app introduction"
-            src="./static/intro.mp4"
-            width="3172"
-            height="2160"
-            controls
-            muted
-            loop
-            playsinline
-            preload="metadata"
-          >
-            <a href="./static/intro.mp4">Watch the Cometline intro</a>
-          </video>
         </section>
 
         <section class="section personas-section" id="personas" aria-labelledby="personas-heading">
@@ -466,6 +450,15 @@
       </footer>
     </div>
     <script>
+      const intro = document.querySelector(".intro-video");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const syncIntro = () => {
+        if (motion.matches) intro.pause();
+        else intro.play().catch(() => {});
+      };
+      motion.addEventListener("change", syncIntro);
+      syncIntro();
+
       document.querySelectorAll("[data-atmosphere]").forEach((frame) => {
         const img = frame.querySelector("img");
         if (!img) return;
