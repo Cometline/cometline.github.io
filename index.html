@@ -4,16 +4,17 @@
     <meta charset="utf-8" />
     <script>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cometline</title>
+    <title>Cometline · Meet Orb, your desktop AI companion</title>
     <meta
       name="description"
       content="Cometline is a local-first desktop AI companion with semantic memory, a persistent wiki, inbox notes, scheduled jobs, agent delegation, slash-command skills, multi-provider support, MCP tools, and a native-feeling macOS interface."
     />
-    <meta property="og:title" content="Cometline" />
+    <meta property="og:title" content="Cometline · Meet Orb" />
     <meta
       property="og:description"
-      content="Elegant desktop AI for focused software work."
+      content="Pick up projects where you left off with Orb, your AI companion on macOS."
     />
+    <meta property="og:image" content="https://cometline.github.io/static/orb-face.png" />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f4efe5" />
     <link rel="icon" type="image/png" href="./static/favicon.png" />
@@ -57,7 +58,7 @@
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="#top" aria-label="Cometline home">
-          <img class="brand-icon" src="./static/app_icon.webp" alt="" />
+          <img class="brand-icon" src="./static/app_icon.png" alt="" />
           <span class="brand-wordmark">Cometline</span>
         </a>
 
@@ -75,14 +76,13 @@
       <main id="top">
         <section class="hero section" aria-labelledby="hero-heading">
           <div class="hero-copy">
-            <p class="eyebrow">Local-first desktop AI</p>
+            <p class="eyebrow">Cometline for macOS</p>
             <h1 id="hero-heading">
-              AI companion for your workspace, with <em>memory</em> and agents.
+              Meet <em>Orb</em>, your desktop AI companion.
             </h1>
             <p class="hero-text">
-              Cometline combines a calm desktop surface with a serious local runtime: streaming
-              reasoning, visible tools, durable memory, a persistent wiki, and workspace-aware
-              sessions for long-form technical work.
+              Come back to a project and ask, “Where were we?” Orb can recall your decisions,
+              work with your files, and bring in another persona for a second opinion.
             </p>
 
             <div class="hero-actions">
@@ -99,68 +99,78 @@
             </div>
           </div>
 
-          <div class="hero-stage">
-            <div class="video-shell">
-              <div class="window-bar">
-                <div class="traffic-lights" aria-hidden="true">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <span class="window-label">Intro</span>
-              </div>
-              <video
-                class="intro-video"
-                src="./static/intro.mp4"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-              ></video>
-            </div>
+          <div class="hero-stage" aria-hidden="true">
+            <svg class="orbits" viewBox="0 0 600 480" fill="none">
+              <defs>
+                <radialGradient id="sunrise">
+                  <stop stop-color="#fff8da" />
+                  <stop offset=".55" stop-color="#ffdfab" />
+                  <stop offset="1" stop-color="#ffaf89" />
+                </radialGradient>
+                <path id="spark" d="M0 -21 Q2 -2 17 0 Q2 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21" />
+              </defs>
+              <circle cx="300" cy="240" r="182" fill="url(#sunrise)" />
+              <g stroke="#255498" stroke-width="1.6" transform="rotate(-24 300 240)">
+                <ellipse cx="300" cy="240" rx="305" ry="116" />
+                <ellipse cx="300" cy="240" rx="282" ry="90" stroke-dasharray="2 9" />
+                <circle cx="300" cy="124" r="7" fill="#fff9eb" />
+                <circle cx="380" cy="352" r="10" fill="#ff895b" />
+              </g>
+              <g fill="#204981">
+                <use href="#spark" x="114" y="89" />
+                <use href="#spark" x="490" y="351" />
+              </g>
+              <g fill="#fffaf0">
+                <use href="#spark" x="174" y="184" />
+                <use href="#spark" x="427" y="282" />
+              </g>
+            </svg>
+            <img class="companion orb" src="./static/orb-face.png" alt="" />
+            <img class="companion minako" src="./static/minako-face.png" alt="" />
+            <img class="companion souma" src="./static/souma-face.png" alt="" />
           </div>
         </section>
 
         <section class="section trust-band" aria-label="Product positioning">
           <p>
-            A native macOS app that keeps your code, models, and memory local. The interface stays
-            out of the way so you can focus on long-form technical work.
+            Your chats and memories live on your Mac. Choose a local model or connect a cloud
+            provider, and watch Orb think, use tools, and write back.
           </p>
         </section>
 
         <section class="section personas-section" id="personas" aria-labelledby="personas-heading">
           <div class="section-heading">
             <p class="eyebrow">Personas</p>
-            <h2 id="personas-heading">One product surface, multiple moods.</h2>
+            <h2 id="personas-heading">A space for each companion.</h2>
             <p class="section-text">
-              Switch companions in Settings. Each persona has its own avatar, app icon, and SOUL
-              system prompt, while the runtime and interface stay the same.
+              Start with Orb. Add Minako or Souma in Settings → Appearance → Persona, or create
+              your own. Switch spaces in the sidebar to return to each persona’s chats and memories.
             </p>
           </div>
 
           <div class="persona-grid">
-            <article class="persona-card persona-card-main">
-              <img src="./static/persona_minako.webp" alt="Minako, the default Cometline persona" />
+            <article class="persona-card">
+              <img src="./static/orb-face.png" alt="" width="96" height="96" />
               <div>
-                <p class="persona-label">Minako</p>
-                <h3>Warm, and quietly present</h3>
-                <p>
-                  The default companion. Soft paper tones and a composed presence for focused
-                  engineering work.
-                </p>
+                <p class="persona-label">Default</p>
+                <h3>Orb</h3>
+                <p>Keeps track of the team and knows who to ask for help.</p>
               </div>
             </article>
-
-            <article class="persona-card persona-card-alt">
-              <img src="./static/persona_souma.webp" alt="Souma, an alternative Cometline persona" />
+            <article class="persona-card">
+              <img src="./static/minako-face.png" alt="" width="96" height="96" />
               <div>
-                <p class="persona-label">Souma</p>
-                <h3>Warm, with a drier humor</h3>
-                <p>
-                  A more personal companion voice, still grounded in the same runtime, tools, and
-                  interface model.
-                </p>
+                <p class="persona-label">Add in Settings</p>
+                <h3>Minako</h3>
+                <p>Warm and expressive, with an encouraging word when you’re stuck.</p>
+              </div>
+            </article>
+            <article class="persona-card">
+              <img src="./static/souma-face.png" alt="" width="96" height="96" />
+              <div>
+                <p class="persona-label">Add in Settings</p>
+                <h3>Souma</h3>
+                <p>Calm and direct, with a dry sense of humor.</p>
               </div>
             </article>
           </div>
@@ -221,8 +231,8 @@
                 <p class="showcase-kicker">Workspaces</p>
                 <h3>Every project keeps its own thread</h3>
                 <p>
-                  Sessions, tools, and memory stay scoped to the workspace. File access stays
-                  sandboxed, and the sidebar groups chats by the project they belong to.
+                  Group sessions by project in the sidebar. Each chat opens in its own workspace,
+                  while memories stay with the persona you chose.
                 </p>
               </div>
               <img
@@ -434,7 +444,7 @@
       <footer class="site-footer">
         <div>
           <div class="footer-brand">
-            <img class="brand-icon" src="./static/app_icon.webp" alt="" />
+            <img class="brand-icon" src="./static/app_icon.png" alt="" />
             <span class="brand-wordmark">Cometline</span>
           </div>
           <p>Elegant desktop AI for focused software work.</p>
