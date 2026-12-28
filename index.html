@@ -102,14 +102,8 @@
           <div class="hero-stage" aria-hidden="true">
             <svg class="orbits" viewBox="0 0 600 480" fill="none">
               <defs>
-                <radialGradient id="sunrise">
-                  <stop stop-color="#fff8da" />
-                  <stop offset=".55" stop-color="#ffdfab" />
-                  <stop offset="1" stop-color="#ffaf89" />
-                </radialGradient>
                 <path id="spark" d="M0 -21 Q2 -2 17 0 Q2 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21" />
               </defs>
-              <circle cx="300" cy="240" r="182" fill="url(#sunrise)" />
               <g stroke="#255498" stroke-width="1.6" transform="rotate(-24 300 240)">
                 <ellipse cx="300" cy="240" rx="305" ry="116" />
                 <ellipse cx="300" cy="240" rx="282" ry="90" stroke-dasharray="2 9" />
@@ -131,11 +125,25 @@
           </div>
         </section>
 
-        <section class="section trust-band" aria-label="Product positioning">
+        <section class="section trust-band" aria-label="Cometline intro">
           <p>
             Your chats and memories live on your Mac. Choose a local model or connect a cloud
             provider, and watch Orb think, use tools, and write back.
           </p>
+          <video
+            class="intro-video"
+            aria-label="Cometline desktop app introduction"
+            src="./static/intro.mp4"
+            width="3172"
+            height="2160"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          >
+            <a href="./static/intro.mp4">Watch the Cometline intro</a>
+          </video>
         </section>
 
         <section class="section personas-section" id="personas" aria-labelledby="personas-heading">

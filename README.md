@@ -6,7 +6,7 @@ Static marketing site for Cometline, intended for GitHub Pages.
 
 - `index.html` — landing page markup
 - `styles.css` — site styling
-- `static/` — Orb, Minako, and Souma face renders, app icons, UI screenshots, and cobalt editorial backgrounds. Landscape frames (`visual-nebula.webp`, `visual-constellation.webp`, `visual-comet.webp`) are for desktop. Matching 9:16 portraits (`*-portrait.webp`) are used below 1080px.
+- `static/` — Orb, Minako, and Souma face renders, app icons, the original `intro.mp4` below the hero, UI screenshots, and cobalt editorial backgrounds. Landscape frames (`visual-nebula.webp`, `visual-constellation.webp`, `visual-comet.webp`) are for desktop. Matching 9:16 portraits (`*-portrait.webp`) are used below 1080px.
 
 ## Updating the hero
 

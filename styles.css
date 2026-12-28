@@ -586,6 +586,14 @@ h3 {
   background: var(--surface);
 }
 
+.intro-video {
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+
 .trust-band p {
   max-width: 720px;
   margin: 0;
